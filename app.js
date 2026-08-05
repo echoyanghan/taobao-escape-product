@@ -1,9 +1,7 @@
 const productIcons = { 服饰: "衣", 美妆: "妆", 数码: "数", 家居: "家", 食品: "食" };
 
 function trackEvent(name, data = {}) {
-  if (typeof window.va === "function") {
-    window.va("event", { name, data });
-  }
+  window.TAOBAO_ESCAPE_TRACK?.(name, data);
 }
 
 const paymentMethodIcons = {
