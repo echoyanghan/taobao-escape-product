@@ -1,4 +1,11 @@
 const productIcons = { 服饰: "衣", 美妆: "妆", 数码: "数", 家居: "家", 食品: "食" };
+
+function trackEvent(name, data = {}) {
+  if (typeof window.va === "function") {
+    window.va("event", { name, data });
+  }
+}
+
 const paymentMethodIcons = {
   支付宝: "assets/payment/alipay.svg",
   微信支付: "assets/payment/wechat-pay.svg",
@@ -756,6 +763,7 @@ function createOrder() {
   state.cart = state.cart.filter((item) => item.selected === false);
   state.activeOrderId = order.id;
   state.route = "success";
+  trackEvent("mock_checkout_completed", { item_count: orderItems.length, coupon_used: Boolean(coupon) });
   save();
   render();
 }
@@ -883,6 +891,7 @@ function normalizeRecognitionItem(item, image) {
 }
 
 async function startScreenshotScan(file) {
+  trackEvent("screenshot_upload_started");
   const requestId = uid();
   state.scanRequestId = requestId;
   state.scanFileName = file?.name || "淘宝购物车截图";
@@ -936,6 +945,7 @@ async function startScreenshotScan(file) {
     state.scanProgress = 100;
     state.scanMeta = result.meta || null;
     state.scanError = "";
+    trackEvent("recognition_completed", { item_count: state.scanItems.length });
   } catch (error) {
     if (state.scanRequestId !== requestId) return;
     stopRecognitionProgress();
@@ -1076,12 +1086,20 @@ function updateOrderItem(orderId, itemId, updater) {
 
 function setItemDecision(orderId, itemId, decision) {
   if (!decisionText[decision]) return;
+  const previousItem = state.orders.find((order) => order.id === orderId)?.items.find((item) => item.id === itemId);
   updateOrderItem(orderId, itemId, (item) => ({
     ...item,
     decision,
     decidedTimestamp: Date.now(),
     decidedAt: new Date().toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
   }));
+  const updatedOrder = state.orders.find((order) => order.id === orderId);
+  if (
+    previousItem?.decision === "pending" &&
+    updatedOrder?.items.every((item) => item.ledgerDeleted || item.decision !== "pending")
+  ) {
+    trackEvent("next_day_review_completed", { item_count: updatedOrder.items.length });
+  }
   const label = decision === "rational" ? `已调整 -${money.format(importedItemAmount(state.orders.find((order) => order.id === orderId)?.items.find((item) => item.id === itemId)))}，这件商品已转为理性购买` : "已确认省下，这件商品继续留在已省金额里";
   showToast(label);
   save();
