@@ -41,8 +41,18 @@
 
     <script src="runtime-config.js?v=20260722c"></script>
     <script src="data/catalog.js?v=20260720b"></script>
-    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <script>
+      window.TAOBAO_ESCAPE_TRACK_QUEUE = [];
+      window.TAOBAO_ESCAPE_TRACK = function () {
+        window.TAOBAO_ESCAPE_TRACK_QUEUE.push(arguments);
+      };
+    </script>
+    <script type="module">
+      import { track } from "./assets/vercel-analytics-client.js";
+      window.TAOBAO_ESCAPE_TRACK = track;
+      window.TAOBAO_ESCAPE_TRACK_QUEUE.forEach((args) => track(...args));
+      window.TAOBAO_ESCAPE_TRACK_QUEUE = [];
+    </script>
     <script src="app.js?v=20260806a"></script>
   </body>
 </html>
