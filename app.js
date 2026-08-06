@@ -1,7 +1,40 @@
 const productIcons = { 服饰: "衣", 美妆: "妆", 数码: "数", 家居: "家", 食品: "食" };
 
+const telemetryVisitorStorageKey = "taobao-escape-telemetry-visitor";
+const telemetrySessionId = createTelemetryId();
+
+function createTelemetryId() {
+  const random = globalThis.crypto?.randomUUID?.().replaceAll("-", "") || `${Date.now()}${Math.random()}`.replace(/\D/g, "");
+  return `t${random}`.slice(0, 64);
+}
+
+function telemetryVisitorId() {
+  try {
+    const existing = localStorage.getItem(telemetryVisitorStorageKey);
+    if (/^t[a-z0-9_-]{11,79}$/i.test(existing || "")) return existing;
+    const visitorId = createTelemetryId();
+    localStorage.setItem(telemetryVisitorStorageKey, visitorId);
+    return visitorId;
+  } catch {
+    return createTelemetryId();
+  }
+}
+
+function analyticsApiEndpoint() {
+  const base = String(window.TAOBAO_ESCAPE_RECOGNITION_API || "").replace(/\/+$/, "");
+  return base ? `${base}/analytics` : "";
+}
+
 function trackEvent(name, data = {}) {
   window.TAOBAO_ESCAPE_TRACK?.(name, data);
+  const endpoint = analyticsApiEndpoint();
+  if (!endpoint) return;
+  fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, data, visitor_id: telemetryVisitorId(), session_id: telemetrySessionId }),
+    keepalive: true
+  }).catch(() => {});
 }
 
 const paymentMethodIcons = {
@@ -2728,3 +2761,4 @@ modal.addEventListener("click", (event) => {
 });
 
 render();
+trackEvent("page_opened");
