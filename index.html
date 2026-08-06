@@ -48,10 +48,12 @@
       };
     </script>
     <script type="module">
-      import { track } from "./assets/vercel-analytics-client.js";
-      window.TAOBAO_ESCAPE_TRACK = track;
-      window.TAOBAO_ESCAPE_TRACK_QUEUE.forEach((args) => track(...args));
-      window.TAOBAO_ESCAPE_TRACK_QUEUE = [];
+      if (window.location.hostname.endsWith("vercel.app")) {
+        const { track } = await import("./assets/vercel-analytics-client.js");
+        window.TAOBAO_ESCAPE_TRACK = track;
+        window.TAOBAO_ESCAPE_TRACK_QUEUE.forEach((args) => track(...args));
+        window.TAOBAO_ESCAPE_TRACK_QUEUE = [];
+      }
     </script>
     <script src="app.js?v=20260806a"></script>
   </body>
