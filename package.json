@@ -7,6 +7,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node test/recognize-cart.test.js && node test/fc-handler.test.js"
+    "test": "node test/recognize-cart.test.js && node test/fc-handler.test.js && node test/analytics-client.test.js && node test/analytics-handler.test.js"
   }
 }
