@@ -93,8 +93,10 @@ export const handler = async (event) => {
         ? Buffer.from(request.body || "", "base64").toString("utf8")
         : request.body || ""
       : JSON.stringify(request);
-    if (Buffer.byteLength(rawBody, "utf8") > 2048) return withCors(response(413, { error: "payload_too_large" }), origin);
-    const normalized = normalizePayload(JSON.parse(rawBody));
+    const encodedPayload = typeof rawBody === "string" ? rawBody : JSON.stringify(rawBody);
+    if (Buffer.byteLength(encodedPayload, "utf8") > 2048) return withCors(response(413, { error: "payload_too_large" }), origin);
+    const parsedPayload = typeof rawBody === "string" ? JSON.parse(rawBody) : rawBody;
+    const normalized = normalizePayload(parsedPayload);
     if (!normalized) return withCors(response(400, { error: "invalid_event" }), origin);
 
     console.log(JSON.stringify(normalized));

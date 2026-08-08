@@ -59,6 +59,15 @@ test("analytics FC accepts the raw HTTP body provided by an HTTP trigger", async
   }
 });
 
+test("analytics FC accepts an already parsed HTTP request body", async () => {
+  const response = await handler({
+    requestContext: { http: { method: "POST" } },
+    headers: { origin: githubOrigin },
+    body: validPayload
+  });
+  assert.equal(response.statusCode, 202);
+});
+
 test("analytics FC rejects non-whitelisted events and origins", async () => {
   const eventResponse = await handler({
     requestContext: { http: { method: "POST" } },
