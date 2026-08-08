@@ -946,6 +946,7 @@ async function startScreenshotScan(file) {
     trackEvent("recognition_completed", { item_count: state.scanItems.length });
   } catch (error) {
     if (state.scanRequestId !== requestId) return;
+    trackEvent("recognition_failed", { error_code: "recognition_error" });
     stopRecognitionProgress();
     state.scanItems = [];
     state.scanStatus = "error";
