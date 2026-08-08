@@ -46,6 +46,19 @@ test("analytics FC accepts preflight for the future custom domain", async () => 
   assert.equal(response.headers["Access-Control-Allow-Origin"], "https://taobye.cn");
 });
 
+test("analytics FC accepts the raw HTTP body provided by an HTTP trigger", async () => {
+  const logs = [];
+  const originalLog = console.log;
+  console.log = (line) => logs.push(line);
+  try {
+    const response = await handler(JSON.stringify(validPayload));
+    assert.equal(response.statusCode, 202);
+    assert.equal(JSON.parse(logs[0]).visitor_id, "v_test");
+  } finally {
+    console.log = originalLog;
+  }
+});
+
 test("analytics FC rejects non-whitelisted events and origins", async () => {
   const eventResponse = await handler({
     requestContext: { http: { method: "POST" } },

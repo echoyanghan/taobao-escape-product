@@ -80,6 +80,7 @@ export const handler = async (event) => {
     return response(400, { error: "invalid_request" });
   }
 
+  const isHttpEnvelope = Boolean(request.requestContext?.http || Object.hasOwn(request, "body"));
   const method = request.requestContext?.http?.method || "POST";
   const origin = request.headers?.origin || request.headers?.Origin || "";
   if (method === "OPTIONS") return withCors(response(204), origin);
@@ -87,9 +88,11 @@ export const handler = async (event) => {
   if (origin && !ALLOWED_ORIGINS.has(origin)) return withCors(response(403, { error: "origin_not_allowed" }), origin);
 
   try {
-    const rawBody = request.isBase64Encoded
-      ? Buffer.from(request.body || "", "base64").toString("utf8")
-      : request.body || "";
+    const rawBody = isHttpEnvelope
+      ? request.isBase64Encoded
+        ? Buffer.from(request.body || "", "base64").toString("utf8")
+        : request.body || ""
+      : JSON.stringify(request);
     if (Buffer.byteLength(rawBody, "utf8") > 2048) return withCors(response(413, { error: "payload_too_large" }), origin);
     const normalized = normalizePayload(JSON.parse(rawBody));
     if (!normalized) return withCors(response(400, { error: "invalid_event" }), origin);
