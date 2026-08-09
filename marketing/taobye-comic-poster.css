@@ -1,0 +1,27 @@
+:root { font-family: "Microsoft YaHei", Arial, sans-serif; color: #171717; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #151515; }
+.poster { position: relative; width: min(100vw, 768px); aspect-ratio: 3 / 4; margin: 0 auto; overflow: hidden; background: #f8ce27 url("assets/taobye-comic-background.png") center / cover no-repeat; }
+.headline { position: absolute; top: 5.5%; left: 8%; width: 84%; text-align: center; }
+.brand { display: inline-block; margin: 0 0 1.1%; padding: .35em .8em; border: 3px solid #171717; border-radius: 999px; background: #ef3d35; color: #fff4d6; font-size: clamp(11px, 1.7vw, 18px); font-weight: 800; letter-spacing: .08em; transform: rotate(-2deg); }
+h1 { margin: 0; color: #121212; font-size: clamp(25px, 4.2vw, 48px); font-weight: 950; line-height: 1.14; letter-spacing: .02em; text-shadow: 2px 2px 0 #fff2c9; }
+.zero-badge { display: inline-flex; align-items: center; gap: .4em; margin-top: 2.2%; padding: .35em .68em; border: 4px solid #171717; border-radius: 7px; background: #ec3430; color: #fff8d9; font-size: clamp(15px, 2.3vw, 25px); font-weight: 900; transform: rotate(-2.5deg); box-shadow: 4px 4px 0 #171717; }
+.zero-badge strong { color: #fff05c; font-size: 1.24em; }
+.app-preview { position: absolute; top: 46.2%; left: 40.7%; width: 20%; height: 29%; padding: 2.1% 1.8%; border: 3px solid #081a35; border-radius: 4.5%; background: #fff8e9; box-shadow: inset 0 0 0 2px #236cc4; font-size: clamp(6px, .9vw, 10px); }
+.app-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 7%; border-bottom: 1px solid #d4d4d4; color: #52708b; font-size: .72em; }
+.app-bar b { color: #e73b34; font-size: 1.32em; }
+.cart-result { display: flex; align-items: center; gap: 6%; padding: 9% 2%; color: #172a3e; }
+.cart-icon { display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: #ffdb2d; font-size: 1.3em; }
+.cart-result strong, .product-row strong { display: block; font-size: 1em; }
+.cart-result small, .product-row small { color: #74808a; font-size: .76em; }
+.product-row { display: grid; grid-template-columns: 22% 1fr auto; align-items: center; gap: 7%; margin-top: 5%; padding: 5% 0; border-top: 1px solid #e5e5e5; }
+.product-row i { aspect-ratio: 1; border-radius: 16%; background: #c7d4df; }
+.product-row b { display: grid; place-items: center; width: 1.55em; height: 1.55em; border-radius: 50%; background: #f04b3d; color: #fff; font-size: .9em; }
+.app-preview button { width: 100%; margin-top: 8%; border: 0; border-radius: 999px; background: #ed453b; color: #fff; padding: 6% 2%; font: inherit; font-weight: 800; }
+.cta { position: absolute; bottom: 5.2%; left: 9%; display: flex; align-items: center; gap: 3%; width: 82%; }
+.cta img { width: 20%; max-width: 132px; aspect-ratio: 1; padding: 2%; border: 3px solid #171717; border-radius: 5px; background: #fff; image-rendering: pixelated; }
+.cta div { flex: 1; }
+.cta p { margin: 0 0 .3em; color: #1b2736; font-size: clamp(8px, 1.47vw, 16px); font-weight: 800; line-height: 1.34; }
+.cta strong { display: block; margin-top: .6em; color: #e83b31; font-size: clamp(16px, 2.9vw, 31px); font-weight: 950; line-height: 1; }
+.cta span { display: block; margin-top: .2em; font-family: Arial, sans-serif; font-size: clamp(11px, 1.85vw, 20px); font-weight: 800; letter-spacing: .04em; }
+@media (max-width: 480px) { .headline { top: 5%; } .cta { bottom: 4.2%; } }
