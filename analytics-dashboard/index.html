@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>逃宝数据看板</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div><h1>逃宝数据看板</h1><p id="dashboard-time" class="subtitle">正在读取数据</p></div>
+        <div class="status"><span id="dashboard-status">正在读取</span><button id="refresh" class="icon-button" type="button" aria-label="刷新数据" title="刷新数据">↻</button></div>
+      </header>
+      <section class="metrics" aria-label="核心指标">
+        <article class="metric"><span>匿名访客</span><strong id="unique-visitors">-</strong></article>
+        <article class="metric"><span>有效行为</span><strong id="total-events">-</strong></article>
+        <article class="metric"><span>识别完成率</span><strong id="recognition-rate" class="rate">-</strong></article>
+        <article class="metric"><span>下单转化率</span><strong id="checkout-rate" class="rate">-</strong></article>
+      </section>
+      <section class="grid">
+        <article class="panel"><div class="panel-head"><h2>核心路径</h2><span class="section-note">按行为次数</span></div><ul id="funnel" class="funnel"></ul></article>
+        <article class="panel"><div class="panel-head"><h2>事件分布</h2><span class="section-note">当前范围</span></div><ul id="event-list" class="event-list"></ul></article>
+      </section>
+      <p class="note">访客以浏览器匿名标识去重。同一人更换浏览器、无痕模式或清理本地数据，会被视作新访客。看板不展示截图、商品信息、价格或用户输入。</p>
+    </main>
+    <script src="dashboard-config.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
