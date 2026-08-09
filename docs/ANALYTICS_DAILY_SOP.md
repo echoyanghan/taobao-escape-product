@@ -27,5 +27,5 @@
 
 - 仅授予它读取该 SLS Project/Logstore 的最小权限；不复用 `taobao-escape-recognition`，不写入生产数据。
 - 汇总函数只返回日期、去重访客、事件总数和六类事件计数。
-- 在 `analytics-dashboard/dashboard-config.js` 中填入汇总端点后，看板会自动读取数据；端点失败时保留最近快照。
+- 在 `analytics-dashboard/dashboard-config.js` 中填入汇总端点后，看板会自动读取数据。看板会发送 `from=YYYY-MM-DD` 和 `to=YYYY-MM-DD`，支持今天、昨天、近 7 天、上线至今或任意日期范围；端点失败时只保留上线至今的最近快照，避免误把快照当作指定日期的数据。
 - 汇总接口不返回 `visitor_id`、session、图片、商品或任何原始日志。

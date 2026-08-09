@@ -10,7 +10,10 @@
     next_day_review_completed: "次日确认"
   };
   const config = window.TAOBAO_ESCAPE_DASHBOARD_CONFIG || {};
-  const state = { data: config.snapshot || null, mode: config.summaryEndpoint ? "loading" : "snapshot" };
+  const state = { data: config.snapshot || null, mode: config.summaryEndpoint ? "loading" : "snapshot", range: "all" };
+  const preset = document.querySelector("#range-preset");
+  const fromInput = document.querySelector("#date-from");
+  const toInput = document.querySelector("#date-to");
 
   function formatTime(iso) {
     if (!iso) return "未连接";
@@ -28,12 +31,47 @@
     return `${Math.round((numerator / denominator) * 100)}%`;
   }
 
+  function localDate(date) {
+    const offset = date.getTimezoneOffset() * 60_000;
+    return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+  }
+
+  function rangeForSelection() {
+    const today = new Date();
+    const todayText = localDate(today);
+    if (preset.value === "today") return { from: todayText, to: todayText, label: "今天" };
+    if (preset.value === "yesterday") {
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const text = localDate(yesterday);
+      return { from: text, to: text, label: "昨天" };
+    }
+    if (preset.value === "last7") {
+      const firstDay = new Date(today);
+      firstDay.setDate(today.getDate() - 6);
+      return { from: localDate(firstDay), to: todayText, label: "近 7 天" };
+    }
+    if (preset.value === "custom") {
+      return { from: fromInput.value, to: toInput.value, label: `${fromInput.value} 至 ${toInput.value}` };
+    }
+    return { from: "", to: "", label: "上线至今" };
+  }
+
+  function updateCustomDateVisibility() {
+    document.querySelector("#range-form").classList.toggle("is-custom", preset.value === "custom");
+  }
+
   function render() {
     const data = state.data;
     document.querySelector("#dashboard-status").textContent = state.mode === "live" ? "实时汇总" : state.mode === "snapshot" ? "本地快照" : "暂未连接";
-    document.querySelector("#dashboard-time").textContent = data ? `更新于 ${formatTime(data.generatedAt)} · ${data.rangeLabel}` : "等待汇总服务返回数据";
+    document.querySelector("#dashboard-time").textContent = data ? `更新于 ${formatTime(data.generatedAt)} · ${data.rangeLabel || rangeForSelection().label}` : "该范围等待汇总服务返回数据";
 
-    if (!data) return;
+    if (!data) {
+      document.querySelectorAll(".metric strong").forEach((element) => { element.textContent = "-"; });
+      document.querySelector("#funnel").innerHTML = "";
+      document.querySelector("#event-list").innerHTML = "";
+      return;
+    }
     const events = data.events || {};
     const visits = events.page_open || 0;
     const uploads = events.screenshot_upload_started || 0;
@@ -66,19 +104,42 @@
   }
 
   async function loadLiveSummary() {
-    if (!config.summaryEndpoint) return render();
+    const range = rangeForSelection();
+    if (preset.value === "custom" && (!range.from || !range.to || range.from > range.to)) {
+      state.data = null;
+      state.mode = "offline";
+      return render();
+    }
+    state.range = preset.value;
+    if (!config.summaryEndpoint) {
+      state.data = preset.value === "all" ? config.snapshot || null : null;
+      state.mode = "snapshot";
+      return render();
+    }
     try {
-      const response = await fetch(config.summaryEndpoint, { cache: "no-store", signal: AbortSignal.timeout?.(5000) });
+      const params = new URLSearchParams();
+      if (range.from) params.set("from", range.from);
+      if (range.to) params.set("to", range.to);
+      const separator = config.summaryEndpoint.includes("?") ? "&" : "?";
+      const response = await fetch(`${config.summaryEndpoint}${params.size ? separator + params : ""}`, { cache: "no-store", signal: AbortSignal.timeout?.(5000) });
       if (!response.ok) throw new Error("summary_unavailable");
       state.data = await response.json();
+      state.data.rangeLabel = state.data.rangeLabel || range.label;
       state.mode = "live";
     } catch {
+      state.data = preset.value === "all" ? config.snapshot || null : null;
       state.mode = state.data ? "snapshot" : "offline";
     }
     render();
   }
 
   document.querySelector("#refresh").addEventListener("click", loadLiveSummary);
+  document.querySelector("#range-form").addEventListener("submit", (event) => { event.preventDefault(); loadLiveSummary(); });
+  preset.addEventListener("change", updateCustomDateVisibility);
+  const todayText = localDate(new Date());
+  fromInput.value = todayText;
+  toInput.value = todayText;
+  updateCustomDateVisibility();
   render();
   loadLiveSummary();
 })();

@@ -12,6 +12,12 @@
         <div><h1>逃宝数据看板</h1><p id="dashboard-time" class="subtitle">正在读取数据</p></div>
         <div class="status"><span id="dashboard-status">正在读取</span><button id="refresh" class="icon-button" type="button" aria-label="刷新数据" title="刷新数据">↻</button></div>
       </header>
+      <form id="range-form" class="range-bar">
+        <label>统计范围<select id="range-preset" name="preset"><option value="today">今天</option><option value="yesterday">昨天</option><option value="last7">近 7 天</option><option value="all" selected>上线至今</option><option value="custom">自定义</option></select></label>
+        <label class="custom-date">开始日期<input id="date-from" name="from" type="date" /></label>
+        <label class="custom-date">结束日期<input id="date-to" name="to" type="date" /></label>
+        <button id="apply-range" type="submit">查询</button>
+      </form>
       <section class="metrics" aria-label="核心指标">
         <article class="metric"><span>匿名访客</span><strong id="unique-visitors">-</strong></article>
         <article class="metric"><span>有效行为</span><strong id="total-events">-</strong></article>

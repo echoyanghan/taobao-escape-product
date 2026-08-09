@@ -10,6 +10,12 @@ h1 { font-size: 24px; font-weight: 700; letter-spacing: 0; }
 .status { display: flex; align-items: center; gap: 10px; color: #60707a; font-size: 13px; white-space: nowrap; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #0a9b78; }
 .icon-button { width: 36px; height: 36px; border: 1px solid #cfd9dc; background: #fff; border-radius: 6px; color: #33434b; cursor: pointer; font-size: 18px; }
+.range-bar { display: flex; align-items: end; gap: 12px; margin: 20px 0 0; }
+.range-bar label { display: grid; gap: 6px; color: #667780; font-size: 12px; }
+.range-bar select, .range-bar input { height: 34px; border: 1px solid #cfd9dc; border-radius: 5px; background: #fff; color: #273840; padding: 0 9px; font: inherit; }
+.range-bar button { height: 34px; min-width: 64px; border: 0; border-radius: 5px; background: #167b7c; color: #fff; cursor: pointer; }
+.custom-date { display: none !important; }
+.range-bar.is-custom .custom-date { display: grid !important; }
 .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
 .metric { min-height: 130px; background: #fff; border: 1px solid #dce4e6; border-radius: 7px; padding: 18px; }
 .metric span, .section-note { color: #6d7d86; font-size: 13px; }
@@ -30,5 +36,5 @@ ul { list-style: none; padding: 0; margin: 0; }
 .event-list i { height: 8px; background: #4d9ba5; border-radius: 2px; }
 .event-list strong { text-align: right; }
 .note { margin-top: 18px; color: #6f7e86; font-size: 12px; line-height: 1.7; }
-@media (max-width: 760px) { .shell { padding: 22px 16px 32px; } .topbar { align-items: flex-start; } .metrics, .grid { grid-template-columns: 1fr 1fr; } .grid { gap: 14px; } .panel { grid-column: span 2; } .status { flex-wrap: wrap; justify-content: flex-end; } }
+@media (max-width: 760px) { .shell { padding: 22px 16px 32px; } .topbar { align-items: flex-start; } .range-bar { align-items: stretch; flex-wrap: wrap; } .range-bar label { flex: 1 1 120px; } .metrics, .grid { grid-template-columns: 1fr 1fr; } .grid { gap: 14px; } .panel { grid-column: span 2; } .status { flex-wrap: wrap; justify-content: flex-end; } }
 @media (max-width: 480px) { .metrics { grid-template-columns: 1fr; } .panel { grid-column: auto; } .grid { grid-template-columns: 1fr; } }
